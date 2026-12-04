@@ -458,7 +458,7 @@ body{touch-action:manipulation;-webkit-text-size-adjust:100%}
       <div id="typed"></div>
       <div class="sign script fade-up" id="sign">— Dũng, người luôn nghĩ về em</div>
     </div>
-    <div class="hint" id="hint">(chạm vào thư để đọc nhanh)</div>
+    <div class="hint" id="hint">(chạm vào màn hình để đọc nhanh)</div>
     <div class="next-row fade-up" id="next1"><button class="btn" id="toReasons">Còn nữa nè →</button></div>
   </div>
 </section>
@@ -1041,7 +1041,8 @@ function finishLetter(){
   $('sign').classList.add('show'); $('hint').style.opacity = 0;
   setTimeout(()=>$('next1').classList.add('show'), 700);
 }
-$('letter').addEventListener('click', () => { if(typing) finishLetter(); });
+// Chạm bất kỳ đâu trên màn thư (lúc ngón tay chạm xuống) để hiện hết chữ — chạy được cả trên điện thoại
+$('s1').addEventListener('pointerdown', e => { if(!e.target.closest('#toReasons') && typing) finishLetter(); });
 
 // Scene 1 -> 2
 let flipped = 0;
